@@ -27,7 +27,7 @@ import { formatCourseCode } from 'utils/Misc';
 import { api, useAction, useData } from './api';
 import { Catalog, Course, field, panel, score } from './catalog';
 import { preview } from './demo';
-import { subjectArt, subjectPosition } from './subject';
+import { subjectArt } from './subject';
 import Syllabi, { Content } from './Syllabi';
 
 import './reviews.css';
@@ -542,7 +542,6 @@ export default function Detail({
       <CourseInfoHeaderWrapper>
         <CourseCodeAndNameSection
           className="subject-banner"
-          style={subjectPosition(c.id)}
           data-art={subjectArt(c.course_code)}
         >
           <CourseCodeAndStar>

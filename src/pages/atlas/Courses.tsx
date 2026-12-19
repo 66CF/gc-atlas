@@ -29,7 +29,7 @@ import {
   termLabel,
 } from './catalog';
 import Filters from './Filters';
-import { subjectArt, subjectPosition } from './subject';
+import { subjectArt } from './subject';
 
 const columns: ColumnOverride[] = [
   {
@@ -156,7 +156,6 @@ export function CourseTable({
             ? undefined
             : ({ original }) => ({
                 className: 'subject-row',
-                style: subjectPosition((original as Entry).id),
                 'data-art': subjectArt((original as Entry).course_code),
               })
         }
