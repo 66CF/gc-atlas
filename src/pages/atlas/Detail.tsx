@@ -324,15 +324,12 @@ function ReviewHeader({ review }: { review: Review }) {
 }
 
 function Reviews({ rows, reload }: { rows: Review[]; reload: () => void }) {
-  const [page, setPage] = useState(0);
   const { busy, error, run } = useAction();
-  const start =
-    Math.min(page, Math.max(0, Math.ceil(rows.length / 10) - 1)) * 10;
   return (
     <>
       {error && <p role="alert">{error}</p>}
       <div className="grid min-w-0 gap-[16px]">
-        {rows.slice(start, start + 10).map((r) => (
+        {rows.map((r) => (
           <article className="atlas-review" key={r.id}>
             <ReviewHeader review={r} />
             {r.created_at && (
@@ -397,20 +394,6 @@ function Reviews({ rows, reload }: { rows: Review[]; reload: () => void }) {
         ))}
       </div>
       {!rows.length && <p>{t('No reviews found.')}</p>}
-      {rows.length > 10 && (
-        <div className="flex justify-between">
-          <Button disabled={!start} onClick={() => setPage(start / 10 - 1)}>
-            {t('Previous')}
-          </Button>
-          {start + 1}–{Math.min(start + 10, rows.length)} of {rows.length}
-          <Button
-            disabled={start + 10 >= rows.length}
-            onClick={() => setPage(start / 10 + 1)}
-          >
-            {t('Next')}
-          </Button>
-        </div>
-      )}
     </>
   );
 }
@@ -431,6 +414,9 @@ export default function Detail({
   const { pathname, search } = useLocation();
   const searching = pathname.endsWith('/review_search');
   const query = new URLSearchParams(search).get('q') || '';
+  const [teacher, setTeacher] = useState(
+    () => new URLSearchParams(search).get('teacher') || '',
+  );
   const [sort, setSort] = useState('term');
   const path = 'courses/' + id + '/';
   const {
@@ -475,29 +461,39 @@ export default function Detail({
       )}
     </div>
   );
+  const rows = searching ? results.data || [] : c.review_set;
+  const counts = new Map<string, number>();
+  for (const row of rows)
+    counts.set(row.professor, (counts.get(row.professor) || 0) + 1);
+  const names = Array.from(
+    new Set([...c.review_set.map((r) => r.professor), teacher]),
+  )
+    .filter(Boolean)
+    .sort((a, b) => a.localeCompare(b));
+  const visible = teacher ? rows.filter((r) => r.professor === teacher) : rows;
   const reviews = () => (
     <div className="grid min-w-0 gap-md">
       <div className="flex flex-wrap items-center justify-between gap-md">
         <h2>
           {searching
-            ? (results.data?.length ?? 0) +
+            ? visible.length +
               (chinese ? ' 条结果，关键词为“' : ' results for “') +
               query +
               '”'
-            : c.review_count + (chinese ? ' 条评价' : ' reviews')}
+            : (signed ? visible.length : c.review_count) +
+              (chinese ? ' 条评价' : ' reviews')}
         </h2>
         {signed && (
           <form
             className="flex min-w-0 gap-sm"
             onSubmit={(e) => {
               e.preventDefault();
+              const params = new URLSearchParams({
+                q: String(new FormData(e.currentTarget).get('q') || ''),
+              });
+              if (teacher) params.set('teacher', teacher);
               history.push(
-                '/course/' +
-                  id +
-                  '/review_search?q=' +
-                  encodeURIComponent(
-                    String(new FormData(e.currentTarget).get('q')),
-                  ),
+                '/course/' + id + '/review_search?' + params.toString(),
               );
             }}
           >
@@ -516,29 +512,52 @@ export default function Detail({
         <Link to="/login">
           {t('Sign in to read reviews and rate this course')}
         </Link>
-      ) : searching ? (
-        <>
-          <Link to={'/course/' + id}>{t('All reviews')}</Link>
-          {results.data ? (
-            <Reviews rows={results.data} reload={results.reload} />
-          ) : (
-            results.error || t('Searching…')
-          )}
-        </>
       ) : (
         <>
-          <label>
-            {t('Sort reviews by')}{' '}
-            <select
-              className={field + ' max-w-xs'}
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-            >
-              <option value="term">{t('Term')}</option>
-              <option value="professor">{t('Professor')}</option>
-            </select>
-          </label>
-          <Reviews rows={c.review_set} reload={reload} />
+          {searching && <Link to={'/course/' + id}>{t('All reviews')}</Link>}
+          <div className="flex flex-wrap items-center gap-md">
+            <label className="min-w-0">
+              {t('Professor')}{' '}
+              <select
+                className={field + ' max-w-full'}
+                aria-label={
+                  chinese ? '按教师筛选评价' : 'Filter reviews by instructor'
+                }
+                value={teacher}
+                onChange={(e) => setTeacher(e.target.value)}
+              >
+                <option value="">
+                  {t('All professors')} ({rows.length})
+                </option>
+                {names.map((name) => (
+                  <option key={name} value={name}>
+                    {name} ({counts.get(name) || 0})
+                  </option>
+                ))}
+              </select>
+            </label>
+            {!searching && (
+              <label>
+                {t('Sort reviews by')}{' '}
+                <select
+                  className={field + ' max-w-xs'}
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value)}
+                >
+                  <option value="term">{t('Term')}</option>
+                  <option value="professor">{t('Professor')}</option>
+                </select>
+              </label>
+            )}
+          </div>
+          {searching && !results.data ? (
+            results.error || t('Searching…')
+          ) : (
+            <Reviews
+              rows={visible}
+              reload={searching ? results.reload : reload}
+            />
+          )}
         </>
       )}
       {!preview && signed && !searching && (
