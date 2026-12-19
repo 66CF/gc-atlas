@@ -1,0 +1,8 @@
+/* Keep the combined filter independent of Tailwind's empty filter variables. */
+.aurora-filter {
+  filter: blur(10px) invert(1);
+}
+
+.dark .aurora-filter {
+  filter: blur(10px);
+}
