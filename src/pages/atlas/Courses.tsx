@@ -7,7 +7,6 @@ import Table, {
   ColumnOverride,
   TableStateOverride,
 } from 'components/display/Table';
-import DropdownList from 'components/input/DropdownList';
 import { SEARCH_RESULTS_PER_PAGE } from 'constants/Search';
 import ExploreLayout from 'pages/explorePage/ExploreLayout';
 import ExploreTabs from 'pages/explorePage/ExploreTabs';
@@ -16,11 +15,9 @@ import {
   urlQueryToFilterState,
 } from 'pages/explorePage/filters';
 import { RATING_MULTIPLES } from 'pages/explorePage/RatingSlider';
-import SearchFilter from 'pages/explorePage/SearchFilter';
 import { CourseCode, ProfName } from 'pages/explorePage/styles/ExplorePage';
-import { SearchFilterText } from 'pages/explorePage/styles/SearchFilter';
 import { SearchResultsContent } from 'pages/explorePage/styles/SearchResults';
-import { chinese, t } from 'utils/locale';
+import { t } from 'utils/locale';
 import { formatCourseCode } from 'utils/Misc';
 
 import {
@@ -31,8 +28,8 @@ import {
   score,
   termLabel,
 } from './catalog';
+import Filters from './Filters';
 import { subjectArt, subjectPosition } from './subject';
-import theme from './theme';
 
 const columns: ColumnOverride[] = [
   {
@@ -100,9 +97,6 @@ const profColumns: ColumnOverride[] = [
     minWidth: 100,
   },
 ];
-const levels = ['1XXX', '2XXX', '3XXX', '4XXX', '5XXX+'].map((l) => (
-  <span key={l}>{l}</span>
-));
 const threshold = (index: number) => RATING_MULTIPLES[index] || 0;
 const all = 'all courses';
 function initial(search: string) {
@@ -285,7 +279,17 @@ export default function Courses({
     />
   );
   const reset = () => {
-    setFilters({ ...initial(''), exploreTab: filters.exploreTab });
+    if (prof) {
+      setFilters({ ...filters, courseTaught: 0, numProfRatings: 0 });
+      return;
+    }
+    setFilters({
+      ...initial(''),
+      courseTaught: filters.courseTaught,
+      numProfRatings: filters.numProfRatings,
+      exploreTab: filters.exploreTab,
+      sortBy: filters.sortBy,
+    });
     setDepartment('');
     setQuality(0);
     setDifficulty(0);
@@ -304,50 +308,22 @@ export default function Courses({
         />
       }
       filters={
-        <SearchFilter
-          filterState={filters}
-          setFilterState={setFilters}
-          profCourses={codes}
-          courseSearch={!prof}
-          resetFilters={reset}
-          countLabel="reviews"
-          levels={levels}
+        <Filters
+          state={filters}
+          update={setFilters}
+          reset={reset}
+          codes={codes}
+          departments={departments}
+          department={department}
+          setDepartment={setDepartment}
           terms={[termLabel(current), termLabel(next)]}
-          requirements={
-            <>
-              <SearchFilterText>{t('Department')}</SearchFilterText>
-              <DropdownList
-                ariaLabel="Department"
-                color={theme.primary}
-                options={departments}
-                selectedIndex={Math.max(0, departments.indexOf(department))}
-                onChange={(i) => setDepartment(i ? departments[i] : '')}
-                searchable
-              />
-              {signed && (
-                <div className="mt-md grid gap-sm">
-                  {(
-                    [
-                      [t('Quality'), quality, setQuality],
-                      [t('Difficulty'), difficulty, setDifficulty],
-                    ] as const
-                  ).map(([label, n, set]) => (
-                    <label key={label}>
-                      {chinese ? '最低' : 'Min '}
-                      {label}{' '}
-                      <input
-                        type="number"
-                        className="w-16"
-                        min={0}
-                        max={5}
-                        value={n}
-                        onChange={(e) => set(Number(e.target.value))}
-                      />
-                    </label>
-                  ))}
-                </div>
-              )}
-            </>
+          ratings={
+            signed
+              ? [
+                  [t('Quality'), quality, setQuality],
+                  [t('Difficulty'), difficulty, setDifficulty],
+                ]
+              : []
           }
         />
       }

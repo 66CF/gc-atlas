@@ -1,0 +1,207 @@
+.atlas-filters {
+  --line: var(--atlas-line, #dde4ee);
+  --ink: var(--atlas-text, #172b4d);
+  --muted: var(--atlas-secondary, #536884);
+  --blue: var(--atlas-link, #1256bc);
+  --soft: #eaf3ff;
+  background: var(--atlas-panel, white);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 18px;
+  font: 500 14px/1.45 system-ui, sans-serif;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+@media (prefers-color-scheme: dark) {
+  .atlas-filters {
+    --soft: #223e60;
+  }
+}
+.atlas-filters header,
+.atlas-filters strong,
+.atlas-filters label,
+.atlas-range > span,
+.atlas-filters .filter-expand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.atlas-filters header,
+.atlas-range > span {
+  justify-content: space-between;
+}
+.atlas-filters header button,
+.filter-levels button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.atlas-filters strong,
+.atlas-filters header .filter-expand {
+  font-size: 17px;
+  font-weight: 600;
+}
+.atlas-filters header .filter-reset {
+  color: var(--blue);
+  font-size: 13px;
+}
+.atlas-filters header .filter-reset:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.filter-reset:enabled:hover {
+  text-decoration: underline;
+}
+.atlas-filters .filter-expand {
+  display: none;
+}
+.filter-body {
+  display: grid;
+  gap: 18px;
+  margin-top: 20px;
+}
+.filter-body > * {
+  min-width: 0;
+}
+.filter-levels {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.filter-levels button {
+  font-size: 12px;
+  min-height: 32px;
+  color: var(--muted);
+}
+.filter-levels button + button {
+  border-left: 1px solid var(--line);
+}
+.filter-levels button[aria-pressed='true'] {
+  color: var(--blue);
+  background: var(--soft);
+}
+.filter-levels button:hover,
+.filter-levels button:focus-visible {
+  outline: 1px solid var(--blue);
+  outline-offset: -2px;
+}
+.atlas-filters .filter-choice > div {
+  margin: 8px 0 0;
+  width: 100%;
+}
+.atlas-filters [aria-haspopup='menu'] {
+  width: 100%;
+  justify-content: space-between;
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+  border-radius: 6px;
+  color: var(--ink);
+  font: inherit;
+}
+.filter-choice [aria-haspopup='menu'] svg {
+  width: 16px;
+  height: 20px;
+}
+.filter-choice [role='menu'] {
+  box-shadow: 0 6px 18px #0002;
+  border: 1px solid var(--line);
+}
+.filter-choice [role='menuitem'] {
+  font-size: 14px;
+}
+.atlas-filters section {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.atlas-filters section label:not(.atlas-range) {
+  margin-top: 10px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.atlas-filters input[type='checkbox'] {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--blue);
+}
+.atlas-filters label:not(.atlas-range) span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+.atlas-filters .atlas-range {
+  display: block;
+}
+.atlas-range + .atlas-range {
+  margin-top: 12px;
+}
+.atlas-range output {
+  font-size: 13px;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.atlas-range input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  margin: 4px 0 0;
+  height: 24px;
+  cursor: pointer;
+  background: linear-gradient(var(--blue), var(--blue)) left center no-repeat,
+    linear-gradient(var(--line), var(--line)) left center no-repeat;
+}
+.atlas-range input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.atlas-range input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  background: var(--blue);
+  border-radius: 50%;
+}
+@media (min-width: 800px) {
+  div:has(> .atlas-filters) {
+    position: sticky;
+    top: 96px;
+  }
+}
+@media (min-width: 800px) and (max-height: 690px) {
+  div:has(> .atlas-filters) {
+    max-height: calc(100dvh - 108px);
+    overflow: auto;
+  }
+}
+@media (max-width: 1020px) {
+  .atlas-filters {
+    padding: 14px;
+  }
+  .filter-levels button {
+    font-size: 11px;
+  }
+}
+@media (max-width: 799px) {
+  .atlas-filters {
+    margin: 0 12px 16px;
+  }
+  .atlas-filters .filter-expand {
+    display: flex;
+  }
+  .atlas-filters strong,
+  .filter-body:not(.expanded) {
+    display: none;
+  }
+  .filter-expand[aria-expanded='true'] svg:last-child {
+    transform: rotate(180deg);
+  }
+}
