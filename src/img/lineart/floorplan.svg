@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144" width="240" height="144" fill="none" stroke="#4099e8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+  <g id="mark"><path d="M10 9h91v51H72a22 22 0 0 0-22-22v22H10ZM45 9v16H10M79 9v24h22m22 21h13V41h13V28h13V15h13m16 38V16h31v37zm7-27h17m-17 9h17m-17 9h17"/></g>
+  <use href="#mark" x="120" y="72"/><use href="#mark" x="-120" y="72"/>
+</svg>

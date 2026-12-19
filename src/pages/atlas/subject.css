@@ -1,0 +1,39 @@
+[data-art='architecture'] { --art: url('../../img/lineart/architecture.svg'); }
+[data-art='blueprint'] { --art: url('../../img/lineart/blueprint.svg'); }
+[data-art='chip'] { --art: url('../../img/lineart/chip.svg'); }
+[data-art='code'] { --art: url('../../img/lineart/code.svg'); }
+[data-art='earth'] { --art: url('../../img/lineart/earth.svg'); }
+[data-art='floorplan'] { --art: url('../../img/lineart/floorplan.svg'); }
+[data-art='formulas'] { --art: url('../../img/lineart/formulas.svg'); }
+[data-art='graphene'] { --art: url('../../img/lineart/graphene.svg'); }
+[data-art='manuscript'] { --art: url('../../img/lineart/manuscript.svg'); }
+[data-art='map'] { --art: url('../../img/lineart/map.svg'); }
+[data-art='mechanical'] { --art: url('../../img/lineart/mechanical.svg'); }
+[data-art='molecules'] { --art: url('../../img/lineart/molecules.svg'); }
+[data-art='nodes'] { --art: url('../../img/lineart/nodes.svg'); }
+[data-art='traces'] { --art: url('../../img/lineart/traces.svg'); }
+[data-art='trends'] { --art: url('../../img/lineart/trends.svg'); }
+[data-art='waves'] { --art: url('../../img/lineart/waves.svg'); }
+
+[data-atlas] .subject-banner[data-art] {
+  background: linear-gradient(95deg, #041c3b 0%, #07274aeb 28%, #08295366 82%, #061d3d99),
+    var(--art) center / 460px auto #082953;
+}
+
+[data-atlas] .subject-row {
+  --base: 255 255 255;
+  --opacity: 0.52;
+  background-image: linear-gradient(90deg,
+    rgb(var(--base) / 95%), rgb(var(--base) / 80%) 36%,
+    rgb(var(--base) / calc(1 - var(--opacity))) 61%,
+    rgb(var(--base) / 88%) 77%, rgb(var(--base) / 98%)), var(--art);
+  background-size: cover, 250px auto;
+}
+[data-atlas] .subject-row:hover { --opacity: 0.72; }
+@media (prefers-color-scheme: dark) {
+  [data-atlas] .subject-row {
+    --base: 24 36 55;
+    --opacity: 0.64;
+  }
+  [data-atlas] .subject-row:hover { --opacity: 0.88; }
+}

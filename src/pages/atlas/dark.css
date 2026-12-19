@@ -1,0 +1,39 @@
+@media (prefers-color-scheme: dark) {
+  html[data-atlas] {
+    color-scheme: dark;
+    --atlas-page: #0e1624;
+    --atlas-panel: #182437;
+    --atlas-row: #1c2a40;
+    --atlas-input: #24344b;
+    --atlas-line: #364963;
+    --atlas-text: #eef4ff;
+    --atlas-secondary: #c1cee2;
+    --atlas-muted: #a6b8d1;
+    --atlas-link: #8abbff;
+    --atlas-course: #ffb454;
+    --atlas-prof: #63d9aa;
+    background: var(--atlas-page);
+    color: var(--atlas-text);
+  }
+
+  [data-atlas] input::placeholder,
+  [data-atlas] textarea::placeholder {
+    color: var(--atlas-muted);
+    opacity: 1;
+  }
+
+  [data-atlas] a:where(:not([class])) { color: var(--atlas-link); }
+  [data-atlas] .bg-white { background-color: var(--atlas-panel); }
+  [data-atlas] .bg-light1 { background-color: var(--atlas-page); }
+  [data-atlas] .bg-light2 { background-color: var(--atlas-input); }
+  [data-atlas] .border-light3 { border-color: var(--atlas-line); }
+  [data-atlas] .text-dark1 { color: var(--atlas-text); }
+  [data-atlas] .text-dark2 { color: var(--atlas-secondary); }
+  [data-atlas] .text-dark3 { color: var(--atlas-muted); }
+  [data-atlas] .text-primary { color: var(--atlas-link); }
+  [data-atlas] .text-darkRed { color: #ff998e; }
+  [data-atlas] .bg-accent { color: #172b4d; }
+  [data-atlas] .bg-light2:hover { background-color: var(--atlas-line); }
+  [data-atlas] ::-webkit-scrollbar { background: var(--atlas-page); }
+  [data-atlas] ::-webkit-scrollbar-thumb { background: var(--atlas-line); }
+}
