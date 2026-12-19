@@ -139,7 +139,7 @@ function Atlas() {
   }, [pathname, query]);
   const profile = preview ? (
     <span className="text-sm font-semibold">
-      {chinese ? '只读预览 · 模拟数据' : 'Preview · Sample data'}
+      {chinese ? '只读预览' : 'Read-only preview'}
     </span>
   ) : (
     <ProfileDropdownWrapper>

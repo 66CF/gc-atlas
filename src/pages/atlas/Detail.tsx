@@ -37,7 +37,7 @@ interface Review {
   professor: string;
   term: string;
   comments: string;
-  created_at: string;
+  created_at?: string;
   kudos_count: number;
   dislike_count: number;
   user_vote: boolean | null;
@@ -67,6 +67,13 @@ function Ratings({ course, reload }: { course: Info; reload: () => void }) {
   const { run, error, busy } = useAction();
   return (
     <section className={panel + ' flex flex-wrap gap-xl'}>
+      {preview && course.quality_vote_count > 0 && (
+        <span className="text-sm text-dark2">
+          {chinese
+            ? '评分为模拟数据，仅用于演示'
+            : 'Sample ratings for demonstration only'}
+        </span>
+      )}
       {(['quality', 'difficulty'] as const).map((k) => (
         <div key={k}>
           <strong className="capitalize">
@@ -328,21 +335,23 @@ function Reviews({ rows, reload }: { rows: Review[]; reload: () => void }) {
         {rows.slice(start, start + 10).map((r) => (
           <article className="atlas-review" key={r.id}>
             <ReviewHeader review={r} />
-            <time dateTime={r.created_at}>
-              {chinese ? '发布于：' : 'Posted: '}
-              {new Date(r.created_at).toLocaleDateString(
-                chinese ? 'zh-CN' : 'en-US',
-                {
-                  month: 'long',
-                  day: 'numeric',
-                  year:
-                    new Date(r.created_at).getFullYear() ===
-                    new Date().getFullYear()
-                      ? undefined
-                      : 'numeric',
-                },
-              )}
-            </time>
+            {r.created_at && (
+              <time dateTime={r.created_at}>
+                {chinese ? '发布于：' : 'Posted: '}
+                {new Date(r.created_at).toLocaleDateString(
+                  chinese ? 'zh-CN' : 'en-US',
+                  {
+                    month: 'long',
+                    day: 'numeric',
+                    year:
+                      new Date(r.created_at).getFullYear() ===
+                      new Date().getFullYear()
+                        ? undefined
+                        : 'numeric',
+                  },
+                )}
+              </time>
+            )}
             <div className="review-body">
               <Content text={r.comments} />
             </div>
