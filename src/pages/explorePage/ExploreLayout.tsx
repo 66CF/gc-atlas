@@ -11,18 +11,16 @@ import {
 
 export default function ExploreLayout({
   title,
-  header,
   results,
   filters,
 }: {
   title?: ReactNode;
-  header?: ReactNode;
   results: ReactNode;
   filters: ReactNode;
 }) {
   return (
-    <ExplorePageWrapper>
-      {header ?? (
+    <ExplorePageWrapper style={title ? undefined : { paddingTop: 24 }}>
+      {title && (
         <ExploreHeaderWrapper>
           <ExploreHeaderText>{title}</ExploreHeaderText>
         </ExploreHeaderWrapper>

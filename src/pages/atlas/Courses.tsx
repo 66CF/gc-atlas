@@ -31,7 +31,6 @@ import {
   score,
   termLabel,
 } from './catalog';
-import ExploreBanner from './ExploreBanner';
 import { subjectArt, subjectPosition } from './subject';
 import theme from './theme';
 
@@ -293,26 +292,6 @@ export default function Courses({
   };
   return (
     <ExploreLayout
-      header={
-        <ExploreBanner
-          courses={courses.length}
-          professors={professors.length}
-          reviews={courses.reduce((total, c) => total + c.review_count, 0)}
-          title={
-            params.has('c')
-              ? chinese
-                ? q.toUpperCase() + ' 的课程与教师'
-                : 'Showing all ' + q.toUpperCase() + ' courses and professors'
-              : q
-              ? chinese
-                ? '“' + q + '” 的搜索结果'
-                : 'Showing results for “' + q + '”'
-              : chinese
-              ? '探索课程'
-              : 'Explore'
-          }
-        />
-      }
       results={
         <ExploreTabs
           courses={filtered.length}
