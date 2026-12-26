@@ -29,7 +29,7 @@ export function demoResponse(path: string, method: string) {
   if (route.endsWith('/reviews/')) {
     const q = (new URLSearchParams(query).get('q') || '').toLowerCase();
     return jsonResponse(
-      course.review_set.filter((r) =>
+      [...course.review_set].filter((r) =>
         (r.professor + ' ' + r.comments).toLowerCase().includes(q),
       ),
     );
