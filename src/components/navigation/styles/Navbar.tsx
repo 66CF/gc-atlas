@@ -1,15 +1,20 @@
 import styled from 'styled-components';
 import breakpoint from 'styled-components-breakpoint';
 
+import { Icon, RightIcon, SearchInput } from 'components/input/styles/Textbox';
 import { BottomBoxShadow, PageContent } from 'constants/Mixins';
-import { NAVBAR_HEIGHT } from 'constants/PageConstants';
 
-export const NavbarWrapper = styled.div`
+import { FlowLogoWrapper } from './FlowLogo';
+import { ProfileText } from './ProfileDropdown';
+
+type NavbarSize = { $height: number };
+
+export const NavbarWrapper = styled.div<NavbarSize>`
   top: 0;
   left: 0;
   width: 100vw;
-  min-height: ${NAVBAR_HEIGHT}px;
-  height: ${NAVBAR_HEIGHT}px;
+  min-height: ${({ $height }) => $height}px;
+  height: ${({ $height }) => $height}px;
   position: fixed;
   z-index: 11;
   background-color: ${({ theme }) => theme.white};
@@ -17,6 +22,45 @@ export const NavbarWrapper = styled.div`
   box-sizing: border-box;
   display: flex;
   ${BottomBoxShadow}
+
+  &[data-compact] {
+    ${FlowLogoWrapper} {
+      font-size: 20px;
+      margin-right: 28px;
+    }
+
+    ${SearchInput} {
+      height: 38px;
+      font-size: 16px;
+      padding-left: 40px;
+    }
+
+    ${Icon}, ${RightIcon} {
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+    }
+
+    ${Icon} {
+      left: 12px;
+    }
+
+    ${ProfileText} button {
+      font-size: 16px;
+    }
+  }
+
+  &[data-collapsed]:not(:focus-within) {
+    transform: translateY(-100%);
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-auto-hide] {
+      transition: transform 180ms ease-out;
+    }
+  }
 `;
 
 export const NavbarContent = styled.div`
@@ -32,9 +76,9 @@ export const NavbarContent = styled.div`
   `}
 `;
 
-export const NavbarPlaceholder = styled.div`
-  min-height: ${NAVBAR_HEIGHT}px;
-  height: ${NAVBAR_HEIGHT}px;
+export const NavbarPlaceholder = styled.div<NavbarSize>`
+  min-height: ${({ $height }) => $height}px;
+  height: ${({ $height }) => $height}px;
   width: 100vw;
   content: '';
 `;

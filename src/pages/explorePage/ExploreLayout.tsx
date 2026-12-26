@@ -10,16 +10,21 @@ import {
 } from './styles/ExplorePage';
 
 export default function ExploreLayout({
+  className,
   title,
   results,
   filters,
 }: {
+  className?: string;
   title?: ReactNode;
   results: ReactNode;
   filters: ReactNode;
 }) {
   return (
-    <ExplorePageWrapper style={title ? undefined : { paddingTop: 24 }}>
+    <ExplorePageWrapper
+      className={className}
+      style={title ? undefined : { paddingTop: 24 }}
+    >
       {title && (
         <ExploreHeaderWrapper>
           <ExploreHeaderText>{title}</ExploreHeaderText>

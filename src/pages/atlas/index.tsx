@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import ReactModal from 'react-modal';
 import {
@@ -44,6 +44,7 @@ import { Catalog, normalize, panel } from './catalog';
 import Courses, { CourseTable } from './Courses';
 import { preview } from './demo';
 import Detail from './Detail';
+import Snowfall from './Snowfall';
 import theme from './theme';
 
 import 'index.css';
@@ -134,9 +135,22 @@ function Atlas() {
   }, [catalog.data, searchWorker]);
   const params = new URLSearchParams(search);
   const query = params.get('q') || params.get('code') || '';
+  const isList = pathname === '/explore' || pathname === '/courses';
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname, query]);
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+    return () => {
+      window.history.scrollRestoration = previous;
+    };
+  }, []);
+  useLayoutEffect(() => {
+    if (!isList)
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: 'instant' as ScrollBehavior,
+      });
+  }, [isList, pathname, query]);
   const profile = preview ? (
     <span className="text-sm font-semibold">
       {chinese ? '只读预览' : 'Read-only preview'}
@@ -175,6 +189,8 @@ function Atlas() {
     <>
       {!home && (
         <NavbarLayout
+          compact
+          autoHide={isList || pathname.startsWith('/course/')}
           logo={
             width >= theme.breakpoints.mobileLarge && (
               <FlowLogo prefix="GC" name="Atlas" />
@@ -224,6 +240,7 @@ function Atlas() {
           </div>
         </Route>
         <Route exact path={['/courses', '/explore']}>
+          <Snowfall />
           {catalog.data ? (
             <Courses
               key={pathname + query + String(params.has('c'))}

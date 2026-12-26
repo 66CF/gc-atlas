@@ -1,0 +1,117 @@
+.atlas-writer {
+  background: linear-gradient(110deg, #283d50, #203243);
+  border-top: 2px solid #66c0f4;
+  color: #c6d4df;
+  padding: 14px 18px;
+  font: 13px/1.5 'Motiva Sans', Arial, sans-serif;
+  min-width: 0;
+  color-scheme: dark;
+  container-type: inline-size;
+}
+.atlas-writer summary {
+  cursor: pointer;
+  color: #66c0f4;
+}
+.atlas-writer .aw-heading {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+}
+.aw-heading::-webkit-details-marker {
+  display: none;
+}
+.aw-heading span {
+  font-size: 12px;
+  color: #acbcca;
+}
+.aw-heading svg:last-child {
+  margin-left: auto;
+}
+.atlas-writer details[open] > .aw-heading svg:last-child {
+  transform: rotate(180deg);
+}
+.atlas-writer form {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr);
+  gap: 12px 16px;
+  margin: 14px 0 2px;
+}
+.atlas-writer label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.atlas-writer .aw-body,
+.atlas-writer footer,
+.atlas-writer form details {
+  grid-column: 1/-1;
+}
+.atlas-writer input,
+.atlas-writer textarea {
+  background: #101b25;
+  border: 1px solid #08131d;
+  box-shadow: inset 0 1px 5px #0007, 0 1px #ffffff20;
+  border-radius: 2px;
+  padding: 8px 10px;
+  color: #e5edf4;
+  font-size: 14px;
+  line-height: 1.5;
+  width: 100%;
+  min-width: 0;
+}
+.atlas-writer textarea {
+  resize: vertical;
+  min-height: 106px;
+  line-height: 1.65;
+}
+.atlas-writer input::placeholder,
+.atlas-writer textarea::placeholder {
+  color: #90a3b5;
+}
+.atlas-writer :is(input, textarea):focus {
+  outline: 1px solid #66c0f4;
+}
+.atlas-writer footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: #abbecf;
+  font-size: 12px;
+}
+.atlas-writer .aw-submit {
+  border-radius: 2px;
+  background: linear-gradient(100deg, #75b022, #588a1b);
+  color: white;
+  padding: 8px 24px;
+  font-size: 14px;
+  cursor: pointer;
+  text-shadow: 1px 1px 2px #0006;
+}
+.atlas-writer .aw-submit:hover:not(:disabled) {
+  background: linear-gradient(100deg, #8ed629, #6aa621);
+}
+.atlas-writer .aw-submit:disabled {
+  background: #3b5266;
+  color: #bfd0dd;
+  cursor: not-allowed;
+}
+.atlas-writer [role='alert'] {
+  color: #ffb9aa;
+  margin-top: 10px;
+}
+@container (max-width:360px) {
+  .atlas-writer form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atlas-writer .aw-heading {
+    font-size: 15px;
+    flex-wrap: wrap;
+  }
+  .atlas-writer .aw-submit {
+    padding: 8px 14px;
+  }
+}

@@ -8,9 +8,10 @@ import {
 } from './styles/TabContainer';
 
 type TabContainerProps = {
+  className?: string;
   tabList: {
     onClick: () => void;
-    title: string;
+    title: ReactNode;
     render: () => ReactNode;
   }[];
   borderRadius?: boolean;
@@ -21,6 +22,7 @@ type TabContainerProps = {
 };
 
 const TabContainer = ({
+  className,
   tabList,
   borderRadius = true,
   contentPadding = '32px',
@@ -31,13 +33,14 @@ const TabContainer = ({
   const [selectedTab, setSelectedTab] = useState(initialSelectedTab);
 
   return (
-    <ContainerWrapper borderRadius={borderRadius}>
+    <ContainerWrapper className={className} borderRadius={borderRadius}>
       <TabsWrapper>
         {tabList.map((tab, index) => (
           <Tab
             key={index}
             minWidth={minTabWidth}
             selected={index === selectedTab}
+            aria-pressed={index === selectedTab}
             first={index === 0}
             last={index === tabList.length - 1}
             onClick={() => {

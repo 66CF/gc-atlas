@@ -109,11 +109,49 @@
   height: 20px;
 }
 .filter-choice [role='menu'] {
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 6px;
   box-shadow: 0 6px 18px #0002;
   border: 1px solid var(--line);
 }
+.filter-choice [role='menu'] > div {
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+}
+.filter-choice [role='search'] {
+  height: 36px;
+  border: 0;
+  font: inherit;
+}
+.filter-choice [role='search'] > div {
+  width: 100%;
+  min-width: 0;
+}
+.filter-choice [role='search'] input {
+  box-sizing: border-box;
+  height: 36px;
+  min-width: 0;
+  padding: 0 10px 0 34px;
+  font: inherit;
+}
+.filter-choice [role='search'] > div > div {
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.filter-choice [role='search'] svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
 .filter-choice [role='menuitem'] {
-  font-size: 14px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
 }
 .atlas-filters section {
   border-top: 1px solid var(--line);

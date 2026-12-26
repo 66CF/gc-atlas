@@ -86,11 +86,7 @@ export default function Filters({
     update((prev) => ({ ...prev, ...patch }));
   const title =
     (chinese ? '筛选条件' : 'Filters') + (count ? ' (' + count + ')' : '');
-  const field = prof
-    ? chinese
-      ? '授课课程'
-      : 'Course taught'
-    : t('Department');
+  const field = prof ? (chinese ? '授课课程' : 'Course taught') : t('Subject');
   const minKey = prof ? 'numProfRatings' : 'numCourseRatings';
   return (
     <aside className="atlas-filters" aria-label={title}>
@@ -141,8 +137,19 @@ export default function Filters({
             searchable
             ariaLabel={field}
             color="currentColor"
-            width={200}
-            maxItems={4}
+            width="100%"
+            menuOffset={4}
+            itemHeight={32}
+            maxItems={5}
+            searchPlaceholder={
+              prof
+                ? chinese
+                  ? '搜索课程'
+                  : 'Search courses'
+                : chinese
+                ? '搜索学科'
+                : 'Search subjects'
+            }
             options={
               prof
                 ? codes.map((code, i) =>

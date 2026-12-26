@@ -30,7 +30,9 @@ type DropdownListProps = {
   onChange?: (index: number) => void;
   placeholder?: string;
   searchable?: boolean;
-  width?: number;
+  searchPlaceholder?: string;
+  itemHeight?: number;
+  width?: number | '100%';
   zIndex?: number;
 };
 
@@ -47,6 +49,8 @@ const DropdownList = ({
   itemColor = undefined,
   menuOffset = 8,
   searchable = false,
+  searchPlaceholder = '',
+  itemHeight = ITEM_HEIGHT,
   maxItems = 5,
 }: DropdownListProps) => {
   const theme = useTheme();
@@ -59,6 +63,10 @@ const DropdownList = ({
     Array<{ value: string; index: number }>
   >(options.map((opt, idx) => ({ value: opt, index: idx })));
   useOnClickOutside(ref, () => setOpen(false));
+
+  useEffect(() => {
+    if (!open) setSearchText('');
+  }, [open]);
 
   const handleUserKeyPress = useCallback((event: KeyboardEvent) => {
     const { keyCode } = event;
@@ -143,12 +151,12 @@ const DropdownList = ({
   const DropdownMenuContent = () => (
     <>
       {searchable && options.length > maxItems && (
-        <MenuSearch>
+        <MenuSearch role="search">
           <Textbox
             icon={<Search color={theme.dark3} />}
             text={searchText}
             setText={setSearchText}
-            placeholder=""
+            placeholder={searchPlaceholder}
             maxLength={50}
             options={{
               width: '100%',
@@ -160,11 +168,11 @@ const DropdownList = ({
       )}
       <List
         height={Math.min(
-          filteredOptions.length * ITEM_HEIGHT,
-          maxItems * ITEM_HEIGHT,
+          filteredOptions.length * itemHeight,
+          maxItems * itemHeight,
         )}
         itemCount={filteredOptions.length}
-        itemSize={ITEM_HEIGHT}
+        itemSize={itemHeight}
         width={width}
       >
         {Row}

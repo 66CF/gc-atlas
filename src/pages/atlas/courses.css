@@ -1,0 +1,57 @@
+/* Steam Store winter sale body background, December 2026.
+   https://shared.fastly.steamstatic.com/store_item_assets/steam/clusters/seasonalsales/abee02b9e86b7bfe8b48db81/a01f96149b85414d4b150ace4d64b0a4828d9dc8/tiled_bg_english.webp?t=1797545956 */
+.atlas-courses {
+  min-height: 100vh;
+  background: #1f2a35 url('../../img/atlas/steam-winter.webp') repeat center top;
+}
+
+.atlas-snow {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-snow {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .atlas-snow span {
+    position: absolute;
+    top: -8px;
+    animation: atlas-snowfall linear infinite;
+  }
+
+  .atlas-snow span::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #f3faff;
+    box-shadow: 0 0 3px #c5e6ff99;
+    animation: atlas-sway var(--period) ease-in-out infinite alternate;
+    animation-delay: inherit;
+  }
+}
+
+@media (max-width: 600px) {
+  .atlas-snow span:nth-child(n + 31) {
+    display: none;
+  }
+}
+
+@keyframes atlas-snowfall {
+  to {
+    transform: translate3d(3vw, calc(100vh + 16px), 0);
+  }
+}
+
+@keyframes atlas-sway {
+  to {
+    transform: translateX(var(--sway));
+  }
+}

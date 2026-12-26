@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Lock } from 'react-feather';
 import { Link, useHistory, useLocation } from 'react-router-dom';
 import queryString from 'query-string';
@@ -30,6 +30,8 @@ import {
 } from './catalog';
 import Filters from './Filters';
 import { subjectArt } from './subject';
+
+import './courses.css';
 
 const columns: ColumnOverride[] = [
   {
@@ -134,21 +136,58 @@ function sorted(rows: Row[], sort: string) {
   });
 }
 
+// History entries can share a URL but have different loaded pages and offsets.
+const positions = new Map<
+  string,
+  { limit: number; top: number; left: number }
+>();
+
 export function CourseTable({
   rows,
   prof = false,
   sort = '',
+  positionKey,
   onSort,
 }: {
   rows: Row[];
   prof?: boolean;
   sort?: string;
+  positionKey?: string;
   onSort?: (value: string) => void;
 }) {
-  const [limit, setLimit] = useState(SEARCH_RESULTS_PER_PAGE);
+  const content = useRef<HTMLDivElement>(null);
+  const [saved] = useState(() =>
+    positionKey ? positions.get(positionKey) : undefined,
+  );
+  const [limit, setLimit] = useState(saved?.limit ?? SEARCH_RESULTS_PER_PAGE);
+
+  useLayoutEffect(() => {
+    if (!positionKey) return;
+    const container = content.current;
+    return () => {
+      positions.set(positionKey, {
+        limit,
+        top: window.scrollY,
+        left: container?.scrollLeft || 0,
+      });
+    };
+  }, [positionKey, limit]);
+
+  const remember = !!positionKey;
+  useLayoutEffect(() => {
+    if (!remember) return;
+    if (content.current) content.current.scrollLeft = saved?.left ?? 0;
+    // Bypass the global smooth scroll before the restored rows are painted.
+    window.scrollTo({
+      top: saved?.top ?? 0,
+      left: 0,
+      behavior: 'instant' as ScrollBehavior,
+    });
+  }, [remember, saved]);
+
   const active = sort || 'review_count';
   return (
-    <SearchResultsContent>
+    <SearchResultsContent ref={content}>
       <Table
         key={active}
         getRowProps={
@@ -194,7 +233,7 @@ export default function Courses({
   catalog: Catalog;
   signed: boolean;
 }) {
-  const { pathname, search } = useLocation();
+  const { pathname, search, key } = useLocation();
   const history = useHistory();
   const params = new URLSearchParams(search);
   const q = params.get('q') || params.get('code') || '';
@@ -236,7 +275,7 @@ export default function Courses({
   }, [filters, department, quality, difficulty, pathname, q, history, search]);
   const codes = [all, ...courses.map((c) => c.course_code)];
   const departments = [
-    t('All departments'),
+    t('All subjects'),
     ...Array.from(new Set(courses.map((c) => c.department))).sort(),
   ];
   const term = normalize(q);
@@ -271,6 +310,7 @@ export default function Courses({
   const results = () => (
     <CourseTable
       key={String(prof)}
+      positionKey={key || pathname + search}
       rows={prof ? teachers : filtered}
       prof={prof}
       sort={filters.sortBy}
@@ -295,6 +335,7 @@ export default function Courses({
   };
   return (
     <ExploreLayout
+      className="atlas-courses"
       results={
         <ExploreTabs
           courses={filtered.length}

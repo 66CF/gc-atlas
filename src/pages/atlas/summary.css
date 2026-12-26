@@ -1,0 +1,348 @@
+/* Review styles extracted from https://store.fastly.steamstatic.com/public/css/applications/store/chunk~5ddc22bf93.css?contenthash=fQRf7qEv
+   Scoped to Atlas, with container breakpoints for the course column. */
+.atlas-course-page {
+  background: #1e2837;
+}
+.atlas-summary {
+  container-type: inline-size;
+  color: #c6d4df;
+  font: 15px/1.4 'Motiva Sans', Arial, sans-serif;
+  min-width: 0;
+  color-scheme: dark;
+}
+.atlas-summary button {
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+}
+.ar-title {
+  color: #86b5d9;
+  border-bottom: 1px solid #5b7381;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin: 40px 0 0;
+  padding-bottom: 4px;
+  font-size: 16px;
+  display: flex;
+  position: relative;
+}
+.ar-title h2 {
+  color: #86b5d9;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 400;
+}
+.ar-stats {
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin: 30px 0;
+  display: flex;
+}
+.ar-stats:before,
+.ar-stats:after {
+  background-color: #415063;
+  flex-grow: 1;
+  height: 1px;
+}
+.ar-score {
+  background: radial-gradient(
+    63% 79% at 50% 100%,
+    #ffffff59 0%,
+    #74858c59 100%
+  );
+  border-radius: 4px;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 30px;
+  display: flex;
+  position: relative;
+  box-shadow: 0 0 12px #00000040;
+}
+.ar-caption {
+  text-transform: uppercase;
+  color: #9ba3ab;
+  letter-spacing: 1px;
+  font-size: 11px;
+  line-height: 17px;
+}
+.ar-grade {
+  text-shadow: 1px 1px 3px #00000080;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.ar-count {
+  color: #8ba6b6;
+}
+.ar-lines {
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  width: 40%;
+  display: flex;
+}
+.ar-lines > div {
+  box-sizing: border-box;
+  color: #9ba3ab;
+  background: radial-gradient(
+    63% 79% at 50% 100%,
+    #ffffff40 0%,
+    #74858c40 100%
+  );
+  border-radius: 5px;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 6px 12px;
+  font-size: 13px;
+  display: flex;
+  box-shadow: 0 0 12px #00000040;
+}
+.ar-number {
+  color: #fff;
+  flex-grow: 1;
+}
+.ar-tools {
+  margin-bottom: 30px;
+  background: #0003;
+  flex-flow: wrap;
+  align-items: center;
+  margin-inline-start: var(--horizontal-bleed-space);
+  margin-inline-end: var(--horizontal-bleed-space);
+  font-size: 12px;
+  display: flex;
+}
+.ar-tools label {
+  background: unset;
+  color: #fff;
+  text-align: inherit;
+  cursor: pointer;
+  border: none;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  font-size: 13px;
+  display: flex;
+}
+.atlas-summary .ar-tools button {
+  background-color: #000;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  margin: 0;
+  padding: 0 8px;
+  font-size: 12px;
+  line-height: 24px;
+  display: flex;
+}
+
+.ar-title {
+  margin-top: 0;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ar-title h2 {
+  color: white;
+  font-size: 14px;
+  line-height: 24px;
+}
+.ar-login {
+  padding: 12px 0;
+  font-size: 13px;
+}
+.ar-login a {
+  color: white;
+  text-decoration: underline;
+}
+.ar-stats:before,
+.ar-stats:after {
+  content: '';
+}
+.ar-score {
+  text-align: center;
+}
+.ar-count {
+  font-size: 12px;
+}
+.ar-lines {
+  width: clamp(330px, 57%, 480px);
+}
+.ar-lines > div {
+  flex-wrap: wrap;
+}
+.atlas-summary [data-tone] {
+  cursor: help;
+}
+.atlas-summary [data-tone='positive'] {
+  color: #66c0f4;
+}
+.atlas-summary [data-tone='mixed'] {
+  color: #b9a074;
+}
+.atlas-summary [data-tone='negative'] {
+  color: #c85e2d;
+}
+.atlas-summary [data-tone='none'] {
+  color: #a7b3bd;
+}
+.ar-tools label {
+  position: relative;
+  line-height: 19px;
+  margin-right: 4px;
+}
+.ar-tools label:after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.ar-tools label:hover,
+.ar-tools label:focus-within {
+  background: #eef0f1;
+  color: #000;
+}
+.ar-tools select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.atlas-summary .ar-tools button {
+  margin: 5px 0 5px auto;
+  color: white;
+  border-radius: 2px;
+}
+.ar-tools button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.ar-chips {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.ar-chips button,
+.ar-chips a {
+  background: #485462;
+  padding: 5px 8px;
+  font-size: 12px;
+  color: #c6d4df;
+  border-radius: 2px;
+  overflow-wrap: anywhere;
+}
+.ar-chips button:hover {
+  color: white;
+}
+.ar-result {
+  font-size: 15px;
+}
+.ar-chart {
+  margin-bottom: 20px;
+  font-size: 12px;
+  max-height: 200px;
+  overflow: auto;
+}
+.ar-chart div {
+  display: grid;
+  grid-template-columns: 70px 1fr 32px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+}
+.ar-chart i {
+  background: #66c0f4;
+  height: 8px;
+}
+@container (max-width: 560px) {
+  .ar-stats {
+    flex-direction: column;
+    margin: 20px 0;
+  }
+  .ar-lines {
+    width: 100%;
+  }
+  .ar-stats:before,
+  .ar-stats:after {
+    display: none;
+  }
+  .ar-tools label {
+    padding: 9px 6px;
+  }
+}
+.atlas-course-page .atlas-course-tabs,
+.atlas-course-tabs > div:last-child {
+  background: transparent;
+  box-shadow: none;
+}
+.atlas-review-list > p {
+  color: #c6d4df;
+}
+
+.atlas-course-tabs > div:first-child {
+  background: linear-gradient(100deg, #162330, #1b2a39);
+  box-shadow: inset 0 -1px #41576a;
+  gap: 2px;
+}
+.atlas-course-tabs > div:first-child > button {
+  flex: 0 0 auto;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  background: transparent;
+  color: #b4c9da;
+  font: 15px/1.4 'Motiva Sans', Arial, sans-serif;
+  white-space: nowrap;
+  border-radius: 0;
+}
+.atlas-course-tabs > div:first-child > button:hover {
+  filter: none;
+  color: #fff;
+  background: #2b4256;
+}
+.atlas-course-tabs > div:first-child > button[aria-pressed='true'] {
+  color: #75cdff;
+  background: linear-gradient(0deg, #2a4c64, #223647);
+  box-shadow: inset 0 -2px #66c0f4;
+}
+.atlas-course-tabs > div:first-child > button:focus-visible {
+  outline: 2px solid #9cdbff;
+  outline-offset: -3px;
+  filter: none;
+}
+.atlas-schedule {
+  background: #223344;
+  color: #c6d4df;
+  padding: 16px 18px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.atlas-schedule a {
+  color: #66c0f4;
+}
+.atlas-schedule span {
+  color: var(--atlas-text, #172b4d);
+}
+@media (max-width: 520px) {
+  .atlas-course-tabs > div:first-child > button {
+    flex: 1 0 auto;
+    padding: 0 6px;
+    font-size: 14px;
+    gap: 5px;
+  }
+}
+@media (max-width: 380px) {
+  .atlas-course-tabs > div:first-child svg {
+    display: none;
+  }
+}
